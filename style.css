@@ -1,0 +1,188 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  padding: 16px;
+  color: #333;
+}
+
+.app {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 32px);
+}
+
+header {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+header h1 { font-size: 1.8rem; }
+
+#progress-text {
+  opacity: 0.9;
+  margin-top: 5px;
+  font-size: 0.95rem;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* کارت */
+.card {
+  perspective: 1000px;
+  height: 220px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 1.6rem;
+  font-weight: bold;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card-front {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: #fff;
+  transform: rotateY(180deg);
+}
+
+/* دکمه‌ها */
+.controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.15s;
+  flex: 1;
+  min-width: 90px;
+}
+
+.btn:active { transform: scale(0.95); }
+
+.btn-flip { background: #667eea; color: #fff; }
+.btn-know { background: #2ecc71; color: #fff; }
+.btn-unknown { background: #e74c3c; color: #fff; }
+.btn-add { background: #764ba2; color: #fff; margin-top: 8px; }
+
+/* باکس‌ها */
+.add-box, .list-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+#add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#add-form input {
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+#add-form input:focus { border-color: #667eea; }
+
+#card-list {
+  list-style: none;
+  margin-top: 12px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#card-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+#card-list li:last-child { border-bottom: none; }
+
+.delete-btn {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 9px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+footer { text-align: center; margin-top: 16px; }
+
+.btn-reset {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}

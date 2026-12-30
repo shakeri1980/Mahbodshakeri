@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#667eea">
+  <title>فلش‌کارت | یادگیری زبان</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>📚 فلش‌کارت</h1>
+      <p id="progress-text">0 / 0</p>
+    </header>
+
+    <main>
+      <!-- کارت -->
+      <div class="card" id="card">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <span id="front-text">کلمه‌ای نیست</span>
+          </div>
+          <div class="card-face card-back">
+            <span id="back-text">معنی</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- دکمه‌ها -->
+      <div class="controls">
+        <button id="btn-flip" class="btn btn-flip">🔄 چرخش</button>
+        <button id="btn-know" class="btn btn-know">✅ بلدم</button>
+        <button id="btn-unknown" class="btn btn-unknown">❌ بلد نیستم</button>
+      </div>
+
+      <!-- افزودن کارت -->
+      <details class="add-box">
+        <summary>➕ افزودن کارت جدید</summary>
+        <form id="add-form">
+          <input type="text" id="input-word" placeholder="کلمه (Apple)" required>
+          <input type="text" id="input-meaning" placeholder="معنی (سیب)" required>
+          <button type="submit" class="btn btn-add">افزودن</button>
+        </form>
+      </details>
+
+      <!-- لیست -->
+      <details class="list-box">
+        <summary>📋 لیست کارت‌ها</summary>
+        <ul id="card-list"></ul>
+      </details>
+    </main>
+
+    <footer>
+      <button id="btn-reset" class="btn-reset">🗑️ پاک کردن همه</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
