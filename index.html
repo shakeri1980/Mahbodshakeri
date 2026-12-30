@@ -21,9 +21,11 @@
         <div class="card-inner">
           <div class="card-face card-front">
             <span id="front-text">کلمه‌ای نیست</span>
+            <button id="btn-speak-front" class="speak-btn" title="تلفظ">🔊</button>
           </div>
           <div class="card-face card-back">
             <span id="back-text">معنی</span>
+            <button id="btn-speak-back" class="speak-btn" title="تلفظ">🔊</button>
           </div>
         </div>
       </div>
@@ -35,6 +37,20 @@
         <button id="btn-unknown" class="btn btn-unknown">❌ بلد نیستم</button>
       </div>
 
+      <!-- انتخاب زبان تلفظ -->
+      <div class="lang-box">
+        <label for="lang-select">🌐 زبان تلفظ:</label>
+        <select id="lang-select">
+          <option value="en-US">انگلیسی (آمریکا)</option>
+          <option value="en-GB">انگلیسی (بریتانیا)</option>
+          <option value="ar-SA">عربی</option>
+          <option value="fr-FR">فرانسوی</option>
+          <option value="de-DE">آلمانی</option>
+          <option value="es-ES">اسپانیایی</option>
+          <option value="tr-TR">ترکی</option>
+        </select>
+      </div>
+
       <!-- افزودن کارت -->
       <details class="add-box">
         <summary>➕ افزودن کارت جدید</summary>
@@ -43,6 +59,16 @@
           <input type="text" id="input-meaning" placeholder="معنی (سیب)" required>
           <button type="submit" class="btn btn-add">افزودن</button>
         </form>
+
+        <hr style="margin: 14px 0; border: none; border-top: 1px solid #eee;">
+
+        <div class="bulk-add">
+          <p style="font-size:0.85rem; color:#666; margin-bottom:8px;">
+            📥 افزودن دسته‌ای (هر خط: کلمه | معنی)
+          </p>
+          <textarea id="bulk-input" rows="4" placeholder="Apple | سیب&#10;Book | کتاب&#10;Water | آب"></textarea>
+          <button id="btn-bulk-add" class="btn btn-add">افزودن همه</button>
+        </div>
       </details>
 
       <!-- لیست -->

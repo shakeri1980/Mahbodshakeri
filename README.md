@@ -1,2 +1,0 @@
-# Mahbodshakeri
-كارت زبان
