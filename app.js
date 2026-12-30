@@ -1,9 +1,9 @@
 const STORAGE_KEY = 'flashcards_data';
 const LANG_KEY = 'flashcards_lang';
 
-// ===== ۱۰۰ لغت پیش‌فرض در ۱۰ دسته =====
+// ===== ۲۰۰ لغت پیش‌فرض در ۲۰ دسته =====
 const DEFAULT_CARDS = [
-  // میوه‌ها
+  // ۱. میوه‌ها
   { word: 'Apple', meaning: 'سیب' },
   { word: 'Banana', meaning: 'موز' },
   { word: 'Orange', meaning: 'پرتقال' },
@@ -15,7 +15,7 @@ const DEFAULT_CARDS = [
   { word: 'Pear', meaning: 'گلابی' },
   { word: 'Lemon', meaning: 'لیمو' },
 
-  // حیوانات
+  // ۲. حیوانات
   { word: 'Dog', meaning: 'سگ' },
   { word: 'Cat', meaning: 'گربه' },
   { word: 'Horse', meaning: 'اسب' },
@@ -27,7 +27,7 @@ const DEFAULT_CARDS = [
   { word: 'Rabbit', meaning: 'خرگوش' },
   { word: 'Wolf', meaning: 'گرگ' },
 
-  // رنگ‌ها
+  // ۳. رنگ‌ها
   { word: 'Red', meaning: 'قرمز' },
   { word: 'Blue', meaning: 'آبی' },
   { word: 'Green', meaning: 'سبز' },
@@ -35,11 +35,11 @@ const DEFAULT_CARDS = [
   { word: 'Black', meaning: 'سیاه' },
   { word: 'White', meaning: 'سفید' },
   { word: 'Purple', meaning: 'بنفش' },
-  { word: 'Naranji', meaning: 'نارنجی' },
   { word: 'Pink', meaning: 'صورتی' },
   { word: 'Brown', meaning: 'قهوه‌ای' },
+  { word: 'Gray', meaning: 'خاکستری' },
 
-  // اعداد
+  // ۴. اعداد
   { word: 'One', meaning: 'یک' },
   { word: 'Two', meaning: 'دو' },
   { word: 'Three', meaning: 'سه' },
@@ -51,7 +51,7 @@ const DEFAULT_CARDS = [
   { word: 'Nine', meaning: 'نه' },
   { word: 'Ten', meaning: 'ده' },
 
-  // افعال
+  // ۵. افعال پرکاربرد
   { word: 'Go', meaning: 'رفتن' },
   { word: 'Come', meaning: 'آمدن' },
   { word: 'Eat', meaning: 'خوردن' },
@@ -63,7 +63,7 @@ const DEFAULT_CARDS = [
   { word: 'Walk', meaning: 'راه رفتن' },
   { word: 'Speak', meaning: 'صحبت کردن' },
 
-  // وسایل خانه
+  // ۶. وسایل خانه
   { word: 'Door', meaning: 'در' },
   { word: 'Window', meaning: 'پنجره' },
   { word: 'Chair', meaning: 'صندلی' },
@@ -75,7 +75,7 @@ const DEFAULT_CARDS = [
   { word: 'Key', meaning: 'کلید' },
   { word: 'Clock', meaning: 'ساعت' },
 
-  // غذاها
+  // ۷. غذاها
   { word: 'Bread', meaning: 'نان' },
   { word: 'Rice', meaning: 'برنج' },
   { word: 'Milk', meaning: 'شیر' },
@@ -87,7 +87,7 @@ const DEFAULT_CARDS = [
   { word: 'Soup', meaning: 'سوپ' },
   { word: 'Sugar', meaning: 'شکر' },
 
-  // آب و هوا
+  // ۸. آب و هوا
   { word: 'Sun', meaning: 'خورشید' },
   { word: 'Moon', meaning: 'ماه' },
   { word: 'Star', meaning: 'ستاره' },
@@ -99,7 +99,7 @@ const DEFAULT_CARDS = [
   { word: 'Sea', meaning: 'دریا' },
   { word: 'Mountain', meaning: 'کوه' },
 
-  // بدن
+  // ۹. بدن
   { word: 'Head', meaning: 'سر' },
   { word: 'Eye', meaning: 'چشم' },
   { word: 'Ear', meaning: 'گوش' },
@@ -111,7 +111,7 @@ const DEFAULT_CARDS = [
   { word: 'Hair', meaning: 'مو' },
   { word: 'Tooth', meaning: 'دندان' },
 
-  // خانواده
+  // ۱۰. خانواده
   { word: 'Father', meaning: 'پدر' },
   { word: 'Mother', meaning: 'مادر' },
   { word: 'Brother', meaning: 'برادر' },
@@ -122,6 +122,126 @@ const DEFAULT_CARDS = [
   { word: 'Grandmother', meaning: 'مادربزرگ' },
   { word: 'Uncle', meaning: 'عمو/دایی' },
   { word: 'Aunt', meaning: 'عمه/خاله' },
+
+  // ۱۱. لباس‌ها
+  { word: 'Shirt', meaning: 'پیراهن' },
+  { word: 'Pants', meaning: 'شلوار' },
+  { word: 'Shoes', meaning: 'کفش' },
+  { word: 'Hat', meaning: 'کلاه' },
+  { word: 'Socks', meaning: 'جوراب' },
+  { word: 'Jacket', meaning: 'کاپشن' },
+  { word: 'Dress', meaning: 'لباس زنانه' },
+  { word: 'Gloves', meaning: 'دستکش' },
+  { word: 'Scarf', meaning: 'شال گردن' },
+  { word: 'Belt', meaning: 'کمربند' },
+
+  // ۱۲. شهر و مکان‌ها
+  { word: 'School', meaning: 'مدرسه' },
+  { word: 'Hospital', meaning: 'بیمارستان' },
+  { word: 'Market', meaning: 'بازار' },
+  { word: 'Park', meaning: 'پارک' },
+  { word: 'Street', meaning: 'خیابان' },
+  { word: 'City', meaning: 'شهر' },
+  { word: 'Village', meaning: 'روستا' },
+  { word: 'House', meaning: 'خانه' },
+  { word: 'Mosque', meaning: 'مسجد' },
+  { word: 'Library', meaning: 'کتابخانه' },
+
+  // ۱۳. حمل و نقل
+  { word: 'Car', meaning: 'ماشین' },
+  { word: 'Bus', meaning: 'اتوبوس' },
+  { word: 'Train', meaning: 'قطار' },
+  { word: 'Plane', meaning: 'هواپیما' },
+  { word: 'Bicycle', meaning: 'دوچرخه' },
+  { word: 'Ship', meaning: 'کشتی' },
+  { word: 'Taxi', meaning: 'تاکسی' },
+  { word: 'Metro', meaning: 'مترو' },
+  { word: 'Truck', meaning: 'کامیون' },
+  { word: 'Boat', meaning: 'قایق' },
+
+  // ۱۴. مشاغل
+  { word: 'Teacher', meaning: 'معلم' },
+  { word: 'Doctor', meaning: 'دکتر' },
+  { word: 'Engineer', meaning: 'مهندس' },
+  { word: 'Driver', meaning: 'راننده' },
+  { word: 'Farmer', meaning: 'کشاورز' },
+  { word: 'Police', meaning: 'پلیس' },
+  { word: 'Nurse', meaning: 'پرستار' },
+  { word: 'Chef', meaning: 'آشپز' },
+  { word: 'Pilot', meaning: 'خلبان' },
+  { word: 'Worker', meaning: 'کارگر' },
+
+  // ۱۵. ورزش
+  { word: 'Football', meaning: 'فوتبال' },
+  { word: 'Volleyball', meaning: 'والیبال' },
+  { word: 'Basketball', meaning: 'بسکتبال' },
+  { word: 'Swimming', meaning: 'شنا' },
+  { word: 'Running', meaning: 'دویدن' },
+  { word: 'Tennis', meaning: 'تنیس' },
+  { word: 'Wrestling', meaning: 'کشتی' },
+  { word: 'Boxing', meaning: 'بوکس' },
+  { word: 'Cycling', meaning: 'دوچرخه‌سواری' },
+  { word: 'Skiing', meaning: 'اسکی' },
+
+  // ۱۶. موسیقی و هنر
+  { word: 'Music', meaning: 'موسیقی' },
+  { word: 'Song', meaning: 'آهنگ' },
+  { word: 'Guitar', meaning: 'گیتار' },
+  { word: 'Piano', meaning: 'پیانو' },
+  { word: 'Painting', meaning: 'نقاشی' },
+  { word: 'Dance', meaning: 'رقص' },
+  { word: 'Movie', meaning: 'فیلم' },
+  { word: 'Theater', meaning: 'تئاتر' },
+  { word: 'Book', meaning: 'کتاب' },
+  { word: 'Story', meaning: 'داستان' },
+
+  // ۱۷. احساسات
+  { word: 'Happy', meaning: 'خوشحال' },
+  { word: 'Sad', meaning: 'غمگین' },
+  { word: 'Angry', meaning: 'عصبانی' },
+  { word: 'Tired', meaning: 'خسته' },
+  { word: 'Hungry', meaning: 'گرسنه' },
+  { word: 'Thirsty', meaning: 'تشنه' },
+  { word: 'Afraid', meaning: 'ترسیده' },
+  { word: 'Excited', meaning: 'هیجان‌زده' },
+  { word: 'Calm', meaning: 'آرام' },
+  { word: 'Surprised', meaning: 'شگفت‌زده' },
+
+  // ۱۸. صفت‌های پرکاربرد
+  { word: 'Big', meaning: 'بزرگ' },
+  { word: 'Small', meaning: 'کوچک' },
+  { word: 'Good', meaning: 'خوب' },
+  { word: 'Bad', meaning: 'بد' },
+  { word: 'New', meaning: 'جدید' },
+  { word: 'Old', meaning: 'قدیمی' },
+  { word: 'Fast', meaning: 'سریع' },
+  { word: 'Slow', meaning: 'آهسته' },
+  { word: 'Hot', meaning: 'داغ' },
+  { word: 'Cold', meaning: 'سرد' },
+
+  // ۱۹. زمان
+  { word: 'Day', meaning: 'روز' },
+  { word: 'Night', meaning: 'شب' },
+  { word: 'Morning', meaning: 'صبح' },
+  { word: 'Evening', meaning: 'عصر' },
+  { word: 'Today', meaning: 'امروز' },
+  { word: 'Tomorrow', meaning: 'فردا' },
+  { word: 'Yesterday', meaning: 'دیروز' },
+  { word: 'Week', meaning: 'هفته' },
+  { word: 'Month', meaning: 'ماه' },
+  { word: 'Year', meaning: 'سال' },
+
+  // ۲۰. کلمات پرکاربرد
+  { word: 'Yes', meaning: 'بله' },
+  { word: 'No', meaning: 'نه' },
+  { word: 'Hello', meaning: 'سلام' },
+  { word: 'Goodbye', meaning: 'خداحافظ' },
+  { word: 'Please', meaning: 'لطفاً' },
+  { word: 'Thanks', meaning: 'ممنون' },
+  { word: 'Sorry', meaning: 'ببخشید' },
+  { word: 'Help', meaning: 'کمک' },
+  { word: 'Love', meaning: 'عشق' },
+  { word: 'Friend', meaning: 'دوست' },
 ];
 
 let cards = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_CARDS;
